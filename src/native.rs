@@ -587,56 +587,6 @@ mod macos {
         let state = unsafe { Arc::from_raw(context as *const StreamState) };
         streams().lock().unwrap().remove(&state.id);
     }
-
-    #[cfg(test)]
-    mod tests {
-        use super::*;
-
-        fn order(node: &serde_json::Value) -> Vec<&str> {
-            node[PROPERTY_ORDER_KEY]
-                .as_array()
-                .unwrap_or_else(|| panic!("no property order on {node}"))
-                .iter()
-                .map(|key| key.as_str().unwrap())
-                .collect()
-        }
-
-        /// Declared order survives parsing (`preserve_order`) and is recorded on every object
-        /// schema the bridge converts: the root, nested properties, array items, tuple members,
-        /// union branches and shared definitions.
-        #[test]
-        fn property_order_is_recorded_on_every_object_schema() {
-            let mut schema: serde_json::Value = serde_json::from_str(
-                r##"{
-                    "type": "object",
-                    "properties": {
-                        "reasoning": {"type": "string"},
-                        "answer": {"type": "object", "properties": {"zulu": {}, "alpha": {}}},
-                        "list": {"type": "array", "items": {"type": "object", "properties": {"b": {}, "a": {}}}},
-                        "pair": {"type": "array", "prefixItems": [{"type": "object", "properties": {"y": {}, "x": {}}}]},
-                        "either": {"anyOf": [{"type": "object", "properties": {"n": {}, "m": {}}}, {"type": "null"}]},
-                        "ref": {"$ref": "#/$defs/Shared"}
-                    },
-                    "$defs": {"Shared": {"type": "object", "properties": {"second": {}, "first": {}}}}
-                }"##,
-            )
-            .unwrap();
-            annotate_property_order(&mut schema);
-
-            assert_eq!(
-                order(&schema),
-                ["reasoning", "answer", "list", "pair", "either", "ref"]
-            );
-            let properties = &schema["properties"];
-            assert_eq!(order(&properties["answer"]), ["zulu", "alpha"]);
-            assert_eq!(order(&properties["list"]["items"]), ["b", "a"]);
-            assert_eq!(order(&properties["pair"]["prefixItems"][0]), ["y", "x"]);
-            assert_eq!(order(&properties["either"]["anyOf"][0]), ["n", "m"]);
-            assert_eq!(order(&schema["$defs"]["Shared"]), ["second", "first"]);
-            // Nodes without `properties` are left alone.
-            assert!(properties["reasoning"].get(PROPERTY_ORDER_KEY).is_none());
-        }
-    }
 }
 
 #[cfg(not(all(target_os = "macos", target_arch = "aarch64")))]

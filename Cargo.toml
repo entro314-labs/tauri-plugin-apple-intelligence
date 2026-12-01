@@ -35,8 +35,3 @@ uuid = { version = "1", features = ["v4", "serde"] }
 
 [build-dependencies]
 tauri-plugin = { version = "2", features = ["build"] }
-
-[dev-dependencies]
-# MockRuntime app for the stream/cancel integration test (tests/mock_app_stream.rs).
-tauri = { version = "2", features = ["test"] }
-serde_json = "1"

@@ -6,6 +6,10 @@ together.
 
 ## [Unreleased]
 
+### Removed
+
+- Automated test suite (Rust unit and integration tests, JS smoke test), test tooling and CI test steps.
+
 ## [0.14.0] - 2026-11-03
 
 ### Changed

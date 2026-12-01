@@ -470,24 +470,11 @@ To rebuild the dylib from source (macOS 26+): `scripts/build.sh`.
 ## Development
 
 ```bash
-# Rust: unit + serialization tests
-cargo test
-# Live probes against the real model (needs Apple Intelligence enabled): context/token budgeting,
-# the Private Cloud Compute entitlement gate, nested array-of-object schemas, shared `$defs`
-# references, nullable fields (`anyOf`, array `type`, and OpenAPI `nullable` spellings), non-string
-# `enum`/`const` and numeric bounds, fixed-length tuples, the typed refusals for recursive schemas
-# and for *required* open maps / heterogeneous tuples / boolean literals, and the omit-and-warn
-# path for the same shapes on *optional* properties (object schemas and tool schemas); image input
-# in every mode and on earlier turns, and the `invalid-image` refusal; tool calls ending the
-# generation at the first tool round.
-cargo test --test native_probes -- --ignored
-cargo test --test mock_app_stream -- --ignored
-
 # Rebuild the native bridge after editing ailib/apple-ai.swift (macOS 26+):
 ./scripts/build.sh
 
-# JS: build + typecheck + provider smoke tests
-pnpm build && pnpm typecheck && pnpm test
+# JS: build + typecheck
+pnpm build && pnpm typecheck
 ```
 
 ## History

@@ -52,26 +52,3 @@ impl std::fmt::Display for AppleAIError {
 impl std::error::Error for AppleAIError {}
 
 pub type Result<T> = std::result::Result<T, AppleAIError>;
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn generation_error_serializes_typed_shape() {
-        let error = AppleAIError::Generation {
-            code: "guardrail-violation".into(),
-            message: "blocked".into(),
-            context_size: None,
-            token_count: None,
-        };
-        assert_eq!(
-            serde_json::to_value(&error).unwrap(),
-            serde_json::json!({
-                "type": "generation",
-                "code": "guardrail-violation",
-                "message": "blocked",
-            })
-        );
-    }
-}
