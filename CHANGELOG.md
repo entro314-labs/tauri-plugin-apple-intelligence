@@ -6,6 +6,10 @@ together.
 
 ## [Unreleased]
 
+### Changed
+
+- Built on specta 2.0.0-rc.29 (its `serde_json` feature is now `serde_json1`). Apps that export this plugin's types with specta must move to specta rc.29 / tauri-specta rc.30 with it: rc.28 and rc.29 cannot share one dependency graph.
+
 ### Removed
 
 - Automated test suite (Rust unit and integration tests, JS smoke test), test tooling and CI test steps.
