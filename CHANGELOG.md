@@ -6,6 +6,8 @@ together.
 
 ## [Unreleased]
 
+## [0.14.1] - 2026-12-16
+
 ### Changed
 
 - Built on specta 2.0.0-rc.29 (its `serde_json` feature is now `serde_json1`). Apps that export this plugin's types with specta must move to specta rc.29 / tauri-specta rc.30 with it: rc.28 and rc.29 cannot share one dependency graph.
@@ -125,11 +127,12 @@ together.
   an explicit `maxTokens` for genuinely larger objects.
 - npm: removed the `ai` peer dependency — the provider only depends on `@ai-sdk/provider`.
 
-[Unreleased]: https://github.com/entro314-labs/tauri-plugin-apple-intelligence/compare/@entro314labs/plugin-apple-intelligence@0.14.0...HEAD
-[0.14.0]: https://github.com/entro314-labs/tauri-plugin-apple-intelligence/compare/@entro314labs/plugin-apple-intelligence@0.13.2...@entro314labs/plugin-apple-intelligence@0.14.0
-[0.13.2]: https://github.com/entro314-labs/tauri-plugin-apple-intelligence/compare/@entro314labs/plugin-apple-intelligence@0.13.1...@entro314labs/plugin-apple-intelligence@0.13.2
-[0.13.1]: https://github.com/entro314-labs/tauri-plugin-apple-intelligence/compare/@entro314labs/plugin-apple-intelligence@0.13.0...@entro314labs/plugin-apple-intelligence@0.13.1
-[0.13.0]: https://github.com/entro314-labs/tauri-plugin-apple-intelligence/compare/@entro314labs/plugin-apple-intelligence@0.12.2...@entro314labs/plugin-apple-intelligence@0.13.0
-[0.12.2]: https://github.com/entro314-labs/tauri-plugin-apple-intelligence/compare/@entro314labs/plugin-apple-intelligence@0.12.1...@entro314labs/plugin-apple-intelligence@0.12.2
-[0.12.1]: https://github.com/entro314-labs/tauri-plugin-apple-intelligence/compare/@entro314labs/plugin-apple-intelligence@0.12.0...@entro314labs/plugin-apple-intelligence@0.12.1
-[0.12.0]: https://github.com/entro314-labs/tauri-plugin-apple-intelligence/releases/tag/@entro314labs/plugin-apple-intelligence@0.12.0
+[Unreleased]: https://github.com/entro314-labs/tauri-plugin-apple-intelligence/compare/v0.14.1...HEAD
+[0.14.1]: https://github.com/entro314-labs/tauri-plugin-apple-intelligence/compare/v0.14.0...v0.14.1
+[0.14.0]: https://github.com/entro314-labs/tauri-plugin-apple-intelligence/compare/v0.13.2...v0.14.0
+[0.13.2]: https://github.com/entro314-labs/tauri-plugin-apple-intelligence/compare/v0.13.1...v0.13.2
+[0.13.1]: https://github.com/entro314-labs/tauri-plugin-apple-intelligence/compare/v0.13.0...v0.13.1
+[0.13.0]: https://github.com/entro314-labs/tauri-plugin-apple-intelligence/compare/v0.12.2...v0.13.0
+[0.12.2]: https://github.com/entro314-labs/tauri-plugin-apple-intelligence/compare/v0.12.1...v0.12.2
+[0.12.1]: https://github.com/entro314-labs/tauri-plugin-apple-intelligence/compare/v0.12.0...v0.12.1
+[0.12.0]: https://github.com/entro314-labs/tauri-plugin-apple-intelligence/releases/tag/v0.12.0
